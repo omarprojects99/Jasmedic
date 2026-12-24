@@ -255,7 +255,7 @@ a {
   max-width: none;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(4rem, 16vw, 16rem);
+  font-size: clamp(4rem, 12vw, 11rem);
   font-weight: 400;
   letter-spacing: -0.105em;
   line-height: 0.9;
@@ -394,7 +394,7 @@ a {
 .collection-inner {
   position: relative;
   z-index: 3;
-  width: min(68vw, 980px);
+  width: min(52vw, 760px);
   margin-right: max(1.5rem, calc((100vw - 1440px) / 2));
   margin-left: auto;
 }
@@ -911,7 +911,7 @@ a {
   }
 
   .collection-inner {
-    width: min(68vw, 980px);
+    width: min(54vw, 620px);
     margin-right: 1rem;
   }
 
@@ -1006,12 +1006,6 @@ a {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .collection-section {
-    min-height: 38rem;
-    padding-block: 3.5rem;
-    border-radius: 0 0 35% 35% / 0 0 2.5rem 2.5rem;
-  }
-
   .content-width,
   .collection-inner {
     width: calc(100% - 2rem);
@@ -1022,7 +1016,7 @@ a {
   }
 
   .collection-track {
-    margin-top: 1.25rem;
+    margin-top: clamp(15rem, 38svh, 18rem);
   }
 
   .collection-track__item {
@@ -1053,7 +1047,7 @@ a {
   }
 
   .ingredients-callouts {
-    width: 56%;
+    width: 50%;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
     margin-top: clamp(10rem, 26svh, 14rem);

@@ -23,7 +23,6 @@ CLIPS = {
 }
 COUNTS = {"desktop": 48, "mobile": 32}
 WIDTHS = {"desktop": 900, "mobile": 480}
-FPS = {"desktop": 12, "mobile": 8}
 BACKGROUNDS = ((74, 92, 74), (247, 243, 236))
 
 
@@ -77,9 +76,9 @@ def extract_frames(
     output_dir: Path,
     count: int,
     width: int,
+    duration: float,
 ) -> list[Image.Image]:
     output_dir.mkdir(parents=True, exist_ok=True)
-    duration = video_duration(ffmpeg, source)
     sample_rate = count / duration
     pattern = output_dir / "source_%04d.png"
     subprocess.run(
@@ -229,17 +228,21 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory(prefix="jasmedic-frames-") as temporary:
         temporary_dir = Path(temporary)
+        durations: dict[str, float] = {}
         for clip, filename in CLIPS.items():
             source = args.source_dir / filename
             if not source.is_file():
                 raise FileNotFoundError(f"Required source clip not found: {source}")
             count = 3 if args.preview else COUNTS["desktop"]
+            duration = video_duration(ffmpeg, source)
+            durations[clip] = duration
             frames = extract_frames(
                 ffmpeg,
                 source,
                 temporary_dir / clip,
                 count,
                 WIDTHS["desktop"],
+                duration,
             )
             output_frames[clip] = transparent_frames(frames, session)
             print(f"Processed {clip}: {len(output_frames[clip])} masked frames")
@@ -257,8 +260,14 @@ def main() -> None:
         write_sequence(frames, args.output_dir, clip, "desktop", desktop_indices)
         write_sequence(frames, args.output_dir, clip, "mobile", mobile_frame_indices)
         manifest[clip] = {
-            "desktop": {"count": COUNTS["desktop"], "fps": FPS["desktop"]},
-            "mobile": {"count": COUNTS["mobile"], "fps": FPS["mobile"]},
+            "desktop": {
+                "count": COUNTS["desktop"],
+                "fps": round(COUNTS["desktop"] / durations[clip], 3),
+            },
+            "mobile": {
+                "count": COUNTS["mobile"],
+                "fps": round(COUNTS["mobile"] / durations[clip], 3),
+            },
         }
 
     (args.output_dir / "manifest.json").write_text(

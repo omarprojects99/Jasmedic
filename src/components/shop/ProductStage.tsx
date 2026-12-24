@@ -346,9 +346,10 @@ export function ProductStage(): ReactElement {
     const collection = section("#shop");
     const marquee = section("#marquee");
     const ingredientsSection = section("#science");
+    const showcase = section("#journal");
 
-    if (!hero || !ritual || !collection || !marquee || !ingredientsSection) {
-      throw new Error("ProductStage requires Hero, Ritual, Collection, Marquee, and Ingredients sections");
+    if (!hero || !ritual || !collection || !marquee || !ingredientsSection || !showcase) {
+      throw new Error("ProductStage requires Hero, Ritual, Collection, Marquee, Ingredients, and Showcase sections");
     }
 
     if (prefersReducedMotion) {
@@ -442,16 +443,16 @@ export function ProductStage(): ReactElement {
 
       const ritualProgress = Math.min(progress / 0.18, 1);
       const collectionProgress = Math.max(0, Math.min((progress - 0.78) / 0.22, 1));
-      const ritualLeft = mobile ? 50 : 67 - ritualProgress * 17;
-      const collectionLeft = mobile ? 50 : 50 - collectionProgress * 28;
-      const ritualTop = mobile ? 62 - ritualProgress * 6 : 52 + ritualProgress * 3;
-      const collectionTop = mobile ? 56 - collectionProgress * 22 : 55 - collectionProgress * 5;
+      const stageLeft = mobile ? "50%" : `${67 - ritualProgress * 17 - collectionProgress * 28}%`;
+      const stageTop = mobile
+        ? `${62 - ritualProgress * 6 - collectionProgress * 22}%`
+        : `${52 + ritualProgress * 3 - collectionProgress * 5}%`;
       const rotation = progress < 0.3
         ? Math.min(progress / 0.18, 1) * 4 * (1 - Math.max(0, progress - 0.18) / 0.12)
         : 0;
       setStage(
-        `${collectionLeft}%`,
-        `${collectionTop}%`,
+        stageLeft,
+        stageTop,
         1 - ritualProgress * 0.04 - collectionProgress * 0.1,
         rotation,
       );
@@ -466,7 +467,7 @@ export function ProductStage(): ReactElement {
       setMode(progress >= 0.55 ? "ingredients" : "open");
       const stageProgress = Math.min(progress / 0.18, 1);
       setStage(
-        mobile ? `${50 + stageProgress * 22}%` : "50%",
+        mobile ? `${56 + stageProgress * 24}%` : "50%",
         mobile ? `${48 - stageProgress * 24}%` : "50%",
         mobile ? 0.9 + stageProgress * 0.1 : 0.9,
         0,
@@ -584,6 +585,12 @@ export function ProductStage(): ReactElement {
         void loadSequence("ingredients");
       },
     });
+    const hideStageForShowcaseTrigger = ScrollTrigger.create({
+      trigger: showcase,
+      start: "top bottom",
+      onEnter: () => gsap.to(stage, { autoAlpha: 0, duration: 0.2, overwrite: true }),
+      onEnterBack: () => gsap.set(stage, { autoAlpha: 1 }),
+    });
 
     const ingredientsTween = createScrubbedProgress({
       trigger: ingredientsSection,
@@ -621,6 +628,7 @@ export function ProductStage(): ReactElement {
       heroToRitualTween.scrollTrigger?.kill();
       heroToRitualTween.kill();
       preloadIngredientsTrigger.kill();
+      hideStageForShowcaseTrigger.kill();
       collectionTrigger.scrollTrigger?.kill();
       collectionTrigger.kill();
       marqueeTrigger.scrollTrigger?.kill();
