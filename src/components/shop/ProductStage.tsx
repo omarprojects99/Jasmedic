@@ -8,7 +8,7 @@ type Clip = "hero" | "turn" | "open" | "ingredients";
 type Variant = "desktop" | "mobile";
 type SequenceManifest = Record<Clip, Record<Variant, { count: number; fps: number }>>;
 
-const FRAME_ROOT = "/frames-next";
+const FRAME_ROOT = "/frames";
 
 const joinFrames = {
   heroToTurn: { from: 3, to: 0 },
@@ -587,7 +587,7 @@ export function ProductStage(): ReactElement {
     });
     const hideStageForShowcaseTrigger = ScrollTrigger.create({
       trigger: showcase,
-      start: "top bottom",
+      start: "top top",
       onEnter: () => gsap.to(stage, { autoAlpha: 0, duration: 0.2, overwrite: true }),
       onEnterBack: () => gsap.set(stage, { autoAlpha: 1 }),
     });

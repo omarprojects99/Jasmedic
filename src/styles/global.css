@@ -630,7 +630,13 @@ a {
 .showcase-copy {
   position: relative;
   z-index: 6;
-  width: min(100%, 70rem);
+  width: min(24vw, 22rem);
+  margin-right: clamp(2rem, 4vw, 4rem);
+  text-align: left;
+}
+
+.showcase-section {
+  justify-items: end;
 }
 
 .showcase-copy .section-eyebrow,
@@ -640,13 +646,13 @@ a {
 
 .showcase-copy .section-title {
   max-width: 11ch;
-  margin-inline: auto;
-  font-size: clamp(3.5rem, 10vw, 9rem);
+  margin-inline: 0;
+  font-size: clamp(3rem, 5vw, 4.5rem);
 }
 
 .showcase-copy > p:last-child {
   max-width: 32rem;
-  margin: 2rem auto 0;
+  margin: 2rem 0 0;
   line-height: 1.6;
 }
 
@@ -901,6 +907,24 @@ a {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     padding-inline: 1.5rem;
+  }
+
+  .showcase-section {
+    justify-items: center;
+  }
+
+  .showcase-copy {
+    width: min(100%, 70rem);
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .showcase-copy .section-title {
+    margin-inline: auto;
+  }
+
+  .showcase-copy > p:last-child {
+    margin-inline: auto;
   }
 
   .ritual-section {
