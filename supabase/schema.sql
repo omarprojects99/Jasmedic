@@ -1,0 +1,1 @@
+-- Add the approved Supabase schema here.
